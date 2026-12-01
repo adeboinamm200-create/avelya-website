@@ -4,145 +4,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Découvrez AVELYA, ses applications intelligentes et ses solutions numériques.">
-<meta name="theme-color" content="#071410">
-<title>AVELYA — Technologie et Innovation</title>
+<meta name="description" content="AVELYA — Applications intelligentes, innovation et solutions numériques.">
+<title>AVELYA — L'intelligence au service du quotidien</title>
+<link rel="icon" href="IMG-20261003-WA0016(2).jpg">
 <style>
 :root {
-  --green: #34d399;
-  --dark: #071410;
-  --panel: #10241d;
-  --muted: #b4c9bf;
+  --gold: #d4b47c;
+  --black: #101114;
+  --white: #ffffff;
+  --muted: #bcbcbc;
 }
 * {
   box-sizing: border-box;
+}
+html {
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: var(--dark);
-  color: #ffffff;
+  background: var(--black);
+  color: var(--white);
   line-height: 1.7;
 }
 header {
-  padding: 22px 6%;
-  border-bottom: 1px solid #244438;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 20px;
+  padding: 15px 6%;
+  background: #ffffff;
 }
-.logo {
-  font-size: 29px;
-  font-weight: bold;
-  letter-spacing: 5px;
-  color: var(--green);
+.brand img {
+  width: 100px;
+  display: block;
 }
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 22px;
 }
 nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-nav a:hover {
-  color: var(--green);
-}
-.hero {
-  text-align: center;
-  padding: 100px 6%;
-  background: radial-gradient(
-    ellipse at top, #164c36, #071410 75%
-  );
-}
-.hero h1 {
-  font-size: clamp(42px, 9vw, 85px);
-  letter-spacing: 8px;
-  margin: 0;
-  color: var(--green);
-}
-.hero h2 {
-  font-size: clamp(23px, 4vw, 38px);
-  margin: 12px 0;
-}
-.hero p {
-  max-width: 680px;
-  margin: 20px auto 35px;
-  color: var(--muted);
-}
-.btn {
-  display: inline-block;
-  background: var(--green);
-  color: #052015;
-  padding: 14px 25px;
-  border-radius: 9px;
+  color: #17191c;
   text-decoration: none;
   font-weight: bold;
 }
+nav a:hover {
+  color: #94713b;
+}
+.hero {
+  text-align: center;
+  padding: 65px 6% 85px;
+  background: radial-gradient(ellipse at top, #352c20, #101114 70%);
+}
+.hero-logo {
+  width: 250px;
+  max-width: 80%;
+  border-radius: 18px;
+  box-shadow: 0 10px 50px #d4b47c25;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.3;
+  color: var(--gold);
+}
+.hero p {
+  max-width: 750px;
+  margin: 20px auto 35px;
+  color: var(--muted);
+  font-size: 18px;
+}
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #101114;
+  padding: 14px 26px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px;
+}
 .btn:hover {
-  background: #6ee7b7;
+  background: #eed5a7;
 }
 section {
   max-width: 1200px;
   margin: auto;
   padding: 65px 6%;
 }
-.section-title {
+h2 {
+  color: var(--gold);
+  text-align: center;
   font-size: 32px;
-  margin-top: 0;
-  color: var(--green);
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit, minmax(250px, 1fr)
-  );
-  gap: 22px;
-}
-.card {
-  background: var(--panel);
-  border: 1px solid #285340;
-  border-radius: 18px;
-  padding: 28px;
-}
-.card h3 {
-  font-size: 24px;
-  margin: 12px 0;
-}
-.card p, section p {
+.intro {
+  text-align: center;
   color: var(--muted);
 }
-.featured {
-  border: 1px solid var(--green);
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+}
+.card {
+  background: #1c1d21;
+  border: 1px solid #554733;
+  padding: 30px;
+  border-radius: 18px;
+}
+.card h3 {
+  color: var(--gold);
+  font-size: 23px;
+}
+.card p {
+  color: var(--muted);
 }
 .status {
   display: inline-block;
-  color: var(--green);
-  background: #183e2d;
+  padding: 6px 12px;
+  background: #30291f;
+  color: #e5c894;
   border-radius: 20px;
-  padding: 5px 13px;
-  font-size: 12px;
+  font-size: 13px;
 }
-.symbol {
-  font-size: 38px;
+.about {
+  text-align: center;
+  max-width: 850px;
 }
 .contact {
   text-align: center;
 }
+.whatsapp {
+  background: #25D366;
+  color: #092615;
+}
+.whatsapp:hover {
+  background: #69e69a;
+}
+.contact a.email {
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
 footer {
   text-align: center;
-  border-top: 1px solid #244438;
-  padding: 35px 20px;
+  border-top: 1px solid #554733;
+  padding: 40px 20px;
   color: var(--muted);
-  font-size: 14px;
 }
-a {
-  color: var(--green);
+footer img {
+  width: 100px;
+  border-radius: 10px;
 }
 @media(max-width: 600px) {
   header {
@@ -150,9 +163,14 @@ a {
   }
   nav {
     justify-content: center;
+    gap: 15px;
+    font-size: 14px;
   }
   .hero {
-    padding: 70px 6%;
+    padding-top: 40px;
+  }
+  section {
+    padding: 40px 6%;
   }
 }
 </style>
@@ -160,7 +178,9 @@ a {
 <body>
 
 <header>
-  <div class="logo">AVELYA</div>
+  <a class="brand" href="#accueil">
+    <img src="IMG-20261003-WA0016(2).jpg" alt="Logo AVELYA">
+  </a>
   <nav>
     <a href="#accueil">Accueil</a>
     <a href="#applications">Applications</a>
@@ -170,15 +190,15 @@ a {
 </header>
 
 <main>
-
 <div class="hero" id="accueil">
-  <h1>AVELYA</h1>
-  <h2>L'intelligence au service du quotidien.</h2>
+  <img class="hero-logo"
+       src="IMG-20261003-WA0016(2).jpg"
+       alt="AVELYA">
+  <h1>L'intelligence au service du quotidien.</h1>
   <p>
-    Des applications intelligentes et des solutions
-    numériques conçues pour simplifier votre vie,
-    améliorer votre productivité et transformer
-    votre expérience technologique.
+    Des applications intelligentes et des solutions numériques
+    conçues pour simplifier votre vie, améliorer votre
+    productivité et transformer votre expérience technologique.
   </p>
   <a class="btn" href="#applications">
     Découvrir nos applications
@@ -186,29 +206,21 @@ a {
 </div>
 
 <section id="applications">
-  <h2 class="section-title">Nos applications</h2>
+  <h2>Nos applications</h2>
+  <p class="intro">
+    Découvrez l'univers technologique AVELYA.
+  </p>
 
-  <div class="grid">
+  <div class="apps">
 
-    <article class="card featured">
-      <div class="symbol">▶</div>
-      <span class="status">En développement</span>
+    <article class="card">
+      <span class="status">En phase de développement et de tests</span>
       <h3>Avelya Player</h3>
       <p>
-        Un lecteur multimédia intelligent conçu
-        pour rendre les contenus vidéo et les
-        sous-titres plus accessibles grâce à
-        la reconnaissance de texte et à la
-        narration vocale.
+        Un lecteur multimédia intelligent conçu pour
+        lire à voix haute les sous-titres de vos vidéos
+        et améliorer votre expérience audiovisuelle.
       </p>
-      <ul>
-        <li>Lecture multimédia</li>
-        <li>Narration des sous-titres</li>
-        <li>Reconnaissance de texte OCR</li>
-        <li>Fonctionnalités hors connexion</li>
-        <li>Lecteur de bandes dessinées</li>
-      </ul>
-      <p>Publication sur Google Play prévue.</p>
       <a class="btn"
          href="mailto:avelya.player@gmail.com?subject=Test%20Avelya%20Player">
         Devenir testeur
@@ -216,66 +228,84 @@ a {
     </article>
 
     <article class="card">
-      <div class="symbol">◉</div>
       <span class="status">En développement</span>
       <h3>Avelya Android</h3>
       <p>
-        Un assistant personnel intelligent
-        pour Android, conçu pour faciliter
-        les interactions vocales et les
-        tâches quotidiennes.
+        Un assistant personnel intelligent conçu
+        pour faciliter vos interactions vocales
+        et vos tâches quotidiennes sur smartphone.
       </p>
     </article>
 
     <article class="card">
-      <div class="symbol">&lt;/&gt;</div>
       <span class="status">En développement</span>
       <h3>Avelya Developer</h3>
       <p>
-        Un assistant de développement
-        informatique destiné à accompagner
-        la création, le diagnostic et
-        l'amélioration des logiciels.
+        Un assistant informatique destiné au
+        développement logiciel, à l'automatisation,
+        au diagnostic et à la productivité numérique.
       </p>
     </article>
 
   </div>
 </section>
 
-<section id="apropos">
-  <h2 class="section-title">À propos d'AVELYA</h2>
+<section class="about" id="apropos">
+  <h2>À propos d'AVELYA</h2>
   <p>
-    AVELYA est une initiative technologique
-    indépendante basée en Côte d'Ivoire.
-    Notre ambition est de développer des
-    solutions numériques accessibles,
-    innovantes et utiles au quotidien.
+    AVELYA est une initiative indépendante de
+    développement technologique basée à Abidjan,
+    en Côte d'Ivoire.
   </p>
   <p>
-    Nous croyons en une technologie qui
-    s'adapte aux utilisateurs, favorise
-    l'accessibilité et simplifie les usages.
+    Notre ambition est de rendre la technologie
+    plus intelligente, accessible et utile au
+    quotidien, à travers des applications innovantes
+    et des solutions numériques adaptées aux
+    besoins des utilisateurs.
   </p>
 </section>
 
 <section class="contact" id="contact">
-  <h2 class="section-title">Contactez-nous</h2>
+  <h2>Contactez-nous</h2>
   <p>
     Questions, assistance, tests ou propositions
     de collaboration : contactez-nous.
   </p>
+
   <a class="btn"
      href="mailto:avelya.player@gmail.com">
     Envoyer un e-mail
   </a>
-  <p>avelya.player@gmail.com</p>
+
+  <a class="btn whatsapp"
+     href="https://wa.me/2250704006129"
+     target="_blank"
+     rel="noopener noreferrer">
+    Nous contacter sur WhatsApp
+  </a>
+
+  <p>
+    <a class="email"
+       href="mailto:avelya.player@gmail.com">
+      avelya.player@gmail.com
+    </a>
+  </p>
+
+  <p>
+    Téléphone et WhatsApp :
+    <a class="email" href="tel:+2250704006129">
+      +225 07 04 00 61 29
+    </a>
+  </p>
+
   <p>Abidjan, Côte d'Ivoire</p>
 </section>
-
 </main>
 
 <footer>
-  <div class="logo">AVELYA</div>
+  <img src="IMG-20261003-WA0016(2).jpg"
+       alt="AVELYA">
   <p>Technologie • Innovation • Accessibilité</p>
   <p>© 2026 AVELYA. Tous droits réservés.</p>
 </footer>
