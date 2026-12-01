@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Découvrez AVELYA, ses applications intelligentes et ses solutions numériques.">
+<meta name="theme-color" content="#071410">
+<title>AVELYA — Technologie et Innovation</title>
+<style>
+:root {
+  --green: #34d399;
+  --dark: #071410;
+  --panel: #10241d;
+  --muted: #b4c9bf;
+}
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--dark);
+  color: #ffffff;
+  line-height: 1.7;
+}
+header {
+  padding: 22px 6%;
+  border-bottom: 1px solid #244438;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo {
+  font-size: 29px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: var(--green);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover {
+  color: var(--green);
+}
+.hero {
+  text-align: center;
+  padding: 100px 6%;
+  background: radial-gradient(
+    ellipse at top, #164c36, #071410 75%
+  );
+}
+.hero h1 {
+  font-size: clamp(42px, 9vw, 85px);
+  letter-spacing: 8px;
+  margin: 0;
+  color: var(--green);
+}
+.hero h2 {
+  font-size: clamp(23px, 4vw, 38px);
+  margin: 12px 0;
+}
+.hero p {
+  max-width: 680px;
+  margin: 20px auto 35px;
+  color: var(--muted);
+}
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: #052015;
+  padding: 14px 25px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.btn:hover {
+  background: #6ee7b7;
+}
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 6%;
+}
+.section-title {
+  font-size: 32px;
+  margin-top: 0;
+  color: var(--green);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(250px, 1fr)
+  );
+  gap: 22px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #285340;
+  border-radius: 18px;
+  padding: 28px;
+}
+.card h3 {
+  font-size: 24px;
+  margin: 12px 0;
+}
+.card p, section p {
+  color: var(--muted);
+}
+.featured {
+  border: 1px solid var(--green);
+}
+.status {
+  display: inline-block;
+  color: var(--green);
+  background: #183e2d;
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 12px;
+}
+.symbol {
+  font-size: 38px;
+}
+.contact {
+  text-align: center;
+}
+footer {
+  text-align: center;
+  border-top: 1px solid #244438;
+  padding: 35px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+a {
+  color: var(--green);
+}
+@media(max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+  nav {
+    justify-content: center;
+  }
+  .hero {
+    padding: 70px 6%;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AVELYA</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#applications">Applications</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="accueil">
+  <h1>AVELYA</h1>
+  <h2>L'intelligence au service du quotidien.</h2>
+  <p>
+    Des applications intelligentes et des solutions
+    numériques conçues pour simplifier votre vie,
+    améliorer votre productivité et transformer
+    votre expérience technologique.
+  </p>
+  <a class="btn" href="#applications">
+    Découvrir nos applications
+  </a>
+</div>
+
+<section id="applications">
+  <h2 class="section-title">Nos applications</h2>
+
+  <div class="grid">
+
+    <article class="card featured">
+      <div class="symbol">▶</div>
+      <span class="status">En développement</span>
+      <h3>Avelya Player</h3>
+      <p>
+        Un lecteur multimédia intelligent conçu
+        pour rendre les contenus vidéo et les
+        sous-titres plus accessibles grâce à
+        la reconnaissance de texte et à la
+        narration vocale.
+      </p>
+      <ul>
+        <li>Lecture multimédia</li>
+        <li>Narration des sous-titres</li>
+        <li>Reconnaissance de texte OCR</li>
+        <li>Fonctionnalités hors connexion</li>
+        <li>Lecteur de bandes dessinées</li>
+      </ul>
+      <p>Publication sur Google Play prévue.</p>
+      <a class="btn"
+         href="mailto:avelya.player@gmail.com?subject=Test%20Avelya%20Player">
+        Devenir testeur
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="symbol">◉</div>
+      <span class="status">En développement</span>
+      <h3>Avelya Android</h3>
+      <p>
+        Un assistant personnel intelligent
+        pour Android, conçu pour faciliter
+        les interactions vocales et les
+        tâches quotidiennes.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">&lt;/&gt;</div>
+      <span class="status">En développement</span>
+      <h3>Avelya Developer</h3>
+      <p>
+        Un assistant de développement
+        informatique destiné à accompagner
+        la création, le diagnostic et
+        l'amélioration des logiciels.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section id="apropos">
+  <h2 class="section-title">À propos d'AVELYA</h2>
+  <p>
+    AVELYA est une initiative technologique
+    indépendante basée en Côte d'Ivoire.
+    Notre ambition est de développer des
+    solutions numériques accessibles,
+    innovantes et utiles au quotidien.
+  </p>
+  <p>
+    Nous croyons en une technologie qui
+    s'adapte aux utilisateurs, favorise
+    l'accessibilité et simplifie les usages.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Contactez-nous</h2>
+  <p>
+    Questions, assistance, tests ou propositions
+    de collaboration : contactez-nous.
+  </p>
+  <a class="btn"
+     href="mailto:avelya.player@gmail.com">
+    Envoyer un e-mail
+  </a>
+  <p>avelya.player@gmail.com</p>
+  <p>Abidjan, Côte d'Ivoire</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">AVELYA</div>
+  <p>Technologie • Innovation • Accessibilité</p>
+  <p>© 2026 AVELYA. Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>
