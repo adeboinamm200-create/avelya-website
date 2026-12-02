@@ -2,6 +2,73 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+
+<!-- AVELYA - Google Analytics et consentement -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const key = 'avelya_analytics_consent';
+
+  function activateAnalytics() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    gtag('js', new Date());
+    gtag('config', 'G-KK8M39VQ12');
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-KK8M39VQ12';
+    document.head.appendChild(script);
+  }
+
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#101114;color:#fff;padding:20px;border-top:2px solid #d4b47c;z-index:99999;text-align:center;font-family:Arial,sans-serif;';
+
+  banner.innerHTML = `
+    <strong style="color:#d4b47c">AVELYA — Confidentialité</strong>
+    <p>Nous utilisons Google Analytics pour mesurer les visites et améliorer notre site, avec votre accord.</p>
+    <button id="avelya-accept" style="background:#d4b47c;color:#101114;padding:12px 20px;border:1px solid #d4b47c;border-radius:6px;margin:5px;cursor:pointer;">Accepter</button>
+    <button id="avelya-refuse" style="background:#101114;color:white;padding:12px 20px;border:1px solid #d4b47c;border-radius:6px;margin:5px;cursor:pointer;">Refuser</button>
+  `;
+
+  document.body.appendChild(banner);
+
+  const settings = document.createElement('button');
+  settings.textContent = 'Paramètres des cookies';
+  settings.style.cssText = 'display:block;margin:15px auto;padding:8px;background:#101114;color:#d4b47c;border:1px solid #d4b47c;border-radius:5px;cursor:pointer;';
+  document.body.appendChild(settings);
+
+  settings.onclick = function () {
+    banner.hidden = false;
+  };
+
+  document.getElementById('avelya-accept').onclick = function () {
+    localStorage.setItem(key, 'accepted');
+    location.reload();
+  };
+
+  document.getElementById('avelya-refuse').onclick = function () {
+    localStorage.setItem(key, 'refused');
+    document.cookie.split(';').forEach(function (item) {
+      const name = item.split('=')[0].trim();
+      if (name === '_ga' || name.startsWith('_ga_')) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+      }
+    });
+    location.reload();
+  };
+
+  const consent = localStorage.getItem(key);
+  banner.hidden = consent === 'accepted' || consent === 'refused';
+
+  if (consent === 'accepted') {
+    activateAnalytics();
+  }
+});
+</script>
+<!-- Fin AVELYA Analytics -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="AVELYA — Applications intelligentes, innovation et solutions numériques.">
