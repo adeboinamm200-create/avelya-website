@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const key = 'avelya_analytics_consent';
 
   function activateAnalytics() {
+    if (window.avelyaAnalyticsLoaded) return;
+    window.avelyaAnalyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () {
       window.dataLayer.push(arguments);
@@ -44,12 +46,12 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   document.getElementById('avelya-accept').onclick = function () {
-    localStorage.setItem(key, 'accepted');
+    try { localStorage.setItem(key, 'accepted'); } catch { banner.hidden = true; return; }
     location.reload();
   };
 
   document.getElementById('avelya-refuse').onclick = function () {
-    localStorage.setItem(key, 'refused');
+    try { localStorage.setItem(key, 'refused'); } catch { banner.hidden = true; return; }
     document.cookie.split(';').forEach(function (item) {
       const name = item.split('=')[0].trim();
       if (name === '_ga' || name.startsWith('_ga_')) {
@@ -60,7 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
     location.reload();
   };
 
-  const consent = localStorage.getItem(key);
+  let consent = null;
+  try { consent = localStorage.getItem(key); } catch {}
   banner.hidden = consent === 'accepted' || consent === 'refused';
 
   if (consent === 'accepted') {
@@ -73,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="AVELYA — Applications intelligentes, innovation et solutions numériques.">
 <title>AVELYA — L'intelligence au service du quotidien</title>
-<link rel="icon" href="IMG-20261003-WA0016(2).jpg">
+<link rel="icon" href="IMG-20261003-WA0016(3).jpg">
 <style>
 :root {
   --gold: #d4b47c;
@@ -240,26 +243,26 @@ footer img {
     padding: 40px 6%;
   }
 }
-</style>
+header{position:sticky;top:0;z-index:10;background:#101114;border-bottom:1px solid #554733}nav a{color:#f5eee1}.hero{padding:90px 6%;background:radial-gradient(ellipse at top,#493923,#101114 72%)}.card{background:linear-gradient(145deg,#24252a,#17181b);box-shadow:0 12px 30px #0003}.apps{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.roadmap article{border-left:2px solid var(--gold);padding:12px 22px;background:#1c1d21;margin:14px 0;border-radius:0 12px 12px 0}.roadmap h3{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid #d4b47c;outline-offset:4px}.catalog-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}.catalog-tools input,.catalog-tools select{background:#17181b;color:white;border:1px solid #77664c;padding:12px;border-radius:8px;max-width:100%}.product-icon{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:#30291f;color:#d4b47c;font-size:32px;margin-bottom:16px}.product-icon.player{background:#173c29;color:#a4e88b}.product[hidden]{display:none}details{margin:15px 0}summary{cursor:pointer;color:var(--gold)}section{scroll-margin-top:130px}[hidden]{display:none!important}.card{min-width:0}.card[id]{scroll-margin-top:160px}.skip{position:absolute;left:12px;top:-100px;background:#d4b47c;color:#101114;padding:12px;z-index:100}.skip:focus{top:12px}@media(max-width:700px){header{position:static;gap:12px}nav{gap:12px}.hero{padding:48px 6%}.catalog-tools{align-items:stretch;flex-direction:column}.card{padding:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.brand img{width:76px;border-radius:10px;background:white}.hero-logo{object-fit:contain;background:white}.product-logo{background:white;border-radius:14px;overflow:hidden;max-width:240px;margin:0 auto 22px;border:2px solid #d4b47c}.product-logo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.product-logo.player{border-color:#69b344}.product-logo.assistant{border-color:#a34de0}.product:has(.player) h3{color:#a4e88b}.product:has(.assistant) h3{color:#d8a4ff}@media(max-width:400px){.btn{max-width:100%;padding:12px 16px;margin:6px 0}nav{gap:10px}.catalog-tools input,.catalog-tools select{width:100%}}#accueil{scroll-margin-top:130px}</style>
 </head>
-<body>
+<body><a class="skip" href="#applications">Aller aux applications</a>
 
 <header>
   <a class="brand" href="#accueil">
-    <img src="IMG-20261003-WA0016(2).jpg" alt="Logo AVELYA">
+    <img src="IMG-20261003-WA0016(3).jpg" alt="Logo AVELYA">
   </a>
-  <nav>
+  <nav aria-label="Navigation principale">
     <a href="#accueil">Accueil</a>
     <a href="#applications">Applications</a>
-    <a href="#apropos">À propos</a>
-    <a href="#contact">Contact</a>
+    <a href="#roadmap">Feuille de route</a><a href="#services">Services</a><a href="#apropos">À propos</a>
+    <a href="#downloads">Téléchargements</a><a href="#premium">Premium</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
-<main>
+<main id="main-content">
 <div class="hero" id="accueil">
   <img class="hero-logo"
-       src="IMG-20261003-WA0016(2).jpg"
+       src="IMG-20261003-WA0016(3).jpg"
        alt="AVELYA">
   <h1>L'intelligence au service du quotidien.</h1>
   <p>
@@ -278,46 +281,9 @@ footer img {
     Découvrez l'univers technologique AVELYA.
   </p>
 
-  <div class="apps">
+  <div class="catalog-tools"><label for="app-search">Rechercher une application</label><input id="app-search" type="search" placeholder="Player, Assistant, Développeur…"><label for="platform">Plateforme</label><select id="platform"><option value="">Toutes</option><option>Android</option><option>Windows</option></select></div><div class="apps" id="catalog"><article class="card product" data-platform="Android"><div class="product-logo player"><img src="file_0000000084f481f482631442dac841f0.webp" alt="Logo officiel Avelya Player" width="1248" height="1248" loading="lazy" decoding="async"></div><span class="status">En développement</span><h3>Avelya Player</h3><p>Lecture vocale des sous-titres, OCR et narration.</p><p>Android</p><details><summary>Versions et disponibilité</summary><p>Aucune version publique validée. Les téléchargements directs et les liens vers les boutiques seront ajoutés après validation.</p></details><a class="btn" href="mailto:avelya.player@gmail.com?subject=Test%20Avelya%20Player">Candidater aux tests</a></article><article class="card product" data-platform="Android"><div class="product-logo assistant"><img src="file_0000000071a881f4b0f1a86ecffc482e.webp" alt="Logo officiel Avelya Assistant" width="1248" height="1248" loading="lazy" decoding="async"></div><span class="status">En développement</span><h3>Avelya Assistant</h3><p>Assistant vocal et tâches quotidiennes.</p><p>Android</p><details><summary>Versions et disponibilité</summary><p>Aucune version publique validée. Les téléchargements directs et les liens vers les boutiques seront ajoutés après validation.</p></details></article><article class="card product" data-platform="Windows"><div class="product-logo developer"><img src="file_0000000036488210bd6b350c3148b881.webp" alt="Logo officiel Avelya Développeur" width="1248" height="1248" loading="lazy" decoding="async"></div><span class="status">En développement</span><h3>Avelya Développeur</h3><p>Développement, automatisation et diagnostic.</p><p>Windows</p><details><summary>Versions et disponibilité</summary><p>Aucune version publique validée. Les téléchargements directs et les liens vers les boutiques seront ajoutés après validation.</p></details></article></div><p id="empty" role="status" hidden>Aucune application trouvée.</p></section>
 
-    <article class="card">
-      <span class="status">En phase de développement et de tests</span>
-      <h3>Avelya Player</h3>
-      <p>
-        Un lecteur multimédia intelligent conçu pour
-        lire à voix haute les sous-titres de vos vidéos
-        et améliorer votre expérience audiovisuelle.
-      </p>
-      <a class="btn"
-         href="mailto:avelya.player@gmail.com?subject=Test%20Avelya%20Player">
-        Devenir testeur
-      </a>
-    </article>
-
-    <article class="card">
-      <span class="status">En développement</span>
-      <h3>Avelya Android</h3>
-      <p>
-        Un assistant personnel intelligent conçu
-        pour faciliter vos interactions vocales
-        et vos tâches quotidiennes sur smartphone.
-      </p>
-    </article>
-
-    <article class="card">
-      <span class="status">En développement</span>
-      <h3>Avelya Developer</h3>
-      <p>
-        Un assistant informatique destiné au
-        développement logiciel, à l'automatisation,
-        au diagnostic et à la productivité numérique.
-      </p>
-    </article>
-
-  </div>
-</section>
-
-<section class="about" id="apropos">
+<section id="roadmap"><h2>Feuille de route</h2><p class="intro">La qualité avant la commercialisation.</p><div class="roadmap"><article><h3>01 — Développement</h3><p>Amélioration et validation des applications.</p></article><article><h3>02 — Bêta</h3><p>Tests contrôlés et retours utilisateurs.</p></article><article><h3>03 — Distribution</h3><p>Téléchargements officiels et boutiques compatibles après validation.</p></article><article><h3>04 — Premium</h3><p>Monétisation envisagée après stabilisation.</p></article></div></section><section id="services"><h2>Services Avelya</h2><p class="intro">Découvrez les services disponibles et ceux en préparation.</p><div class="apps"><article class="card" id="downloads"><h3>Téléchargements</h3><p>Aucune version publique disponible. Les APK Android et logiciels Windows validés seront proposés ici, avec les liens Google Play lorsqu’ils seront disponibles.</p><span class="status">À venir</span></article><article class="card" id="updates"><h3>Mises à jour</h3><p>Aucune publication officielle pour le moment. Les notes de version et les informations de compatibilité seront publiées ici.</p><span class="status">À venir</span></article><article class="card" id="beta"><h3>Programme bêta</h3><p>Candidatez par e-mail pour participer aux futurs tests. L’inscription ne garantit pas une place.</p><a class="btn" href="mailto:avelya.player@gmail.com?subject=Candidature%20beta">Candidater</a></article><article class="card" id="premium"><h3>Avelya Premium</h3><p>Offres en préparation. Aucun abonnement ni paiement disponible.</p><span class="status">À venir</span></article><article class="card" id="account"><h3>Compte Avelya</h3><p>Authentification non disponible. Aucun mot de passe ni renseignement personnel demandé sur ce site.</p><span class="status">À venir</span></article><article class="card" id="reviews"><h3>Avis utilisateurs</h3><p>Les avis publics ouvriront après la mise en place de la modération.</p><span class="status">À venir</span></article><article class="card" id="developers"><h3>Développeurs</h3><p>Documentation et intégrations en préparation.</p><span class="status">À venir</span></article><article class="card" id="partners"><h3>Partenaires</h3><p>Pour proposer une collaboration, contactez notre équipe.</p><a class="btn" href="#contact">Contact</a></article><article class="card" id="support"><h3>Assistance</h3><p>Pour une question ou un signalement, contactez-nous par e-mail ou WhatsApp.</p><a class="btn" href="#contact">Contact</a></article></div></section><section class="about" id="apropos">
   <h2>À propos d'AVELYA</h2>
   <p>
     AVELYA est une initiative indépendante de
@@ -371,11 +337,11 @@ footer img {
 </main>
 
 <footer>
-  <img src="IMG-20261003-WA0016(2).jpg"
+  <img src="IMG-20261003-WA0016(3).jpg"
        alt="AVELYA">
   <p>Technologie • Innovation • Accessibilité</p>
   <p>© 2026 AVELYA. Tous droits réservés.</p>
-</footer>
+<p><a href="#privacy" style="color:var(--gold)">Confidentialité</a></p></footer><section id="privacy"><h2>Confidentialité</h2><p>Google Analytics est chargé uniquement après acceptation des cookies de mesure d’audience. Vous pouvez modifier votre choix via les paramètres des cookies. Les liens de contact ouvrent votre messagerie ou WhatsApp. Aucun compte ni paiement n’est actuellement proposé.</p></section>
 
-</body>
+<script>const search=document.getElementById('app-search'),platform=document.getElementById('platform');function normalizeSearch(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}function filterApps(){let count=0;document.querySelectorAll('#catalog .product').forEach(card=>{const match=normalizeSearch(card.textContent).includes(normalizeSearch(search.value.trim()))&&(!platform.value||card.dataset.platform===platform.value);card.hidden=!match;if(match)count++});document.getElementById('empty').hidden=count!==0}search.addEventListener('input',filterApps);platform.addEventListener('change',filterApps);</script></body>
 </html>
